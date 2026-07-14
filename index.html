@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Tatva Packagings — Company Profile</title>
+<style>
+
+/* ---------------- FONTS ---------------- */
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;}
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;}
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;}
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;}
+@font-face{font-family:'Archivo';src:url('fonts/archivo-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;}
+@font-face{font-family:'Inter';src:url('fonts/inter-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;}
+
+/* ---------------- TOKENS ---------------- */
+:root{
+  --blue-900:#0C447C;
+  --blue-700:#12578F;
+  --blue-600:#1F6FB2;
+  --blue-400:#378ADD;
+  --blue-200:#AFD3F5;
+  --blue-100:#D6E9FA;
+  --blue-50:#F2F8FD;
+  --amber-600:#BA7517;
+  --amber-500:#D68A1F;
+  --amber-400:#EF9F27;
+  --amber-200:#F8CB84;
+  --amber-100:#FCE3B8;
+  --ink-900:#0E1922;
+  --ink-700:#233240;
+  --ink-500:#5B6B7A;
+  --ink-300:#9AABB8;
+  --paper:#FFFFFF;
+  --hairline:#DCE6EE;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#E9EDF0;}
+body{font-family:'Inter',sans-serif;color:var(--ink-900);}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--blue-600);
+}
+.eyebrow.on-dark{color:var(--blue-100);}
+.eyebrow.amber{color:var(--amber-600);}
+
+h1,h2,h3{font-family:'Archivo',sans-serif;color:var(--blue-900);letter-spacing:-.01em;}
+
+/* ---------------- PAGE FRAME ---------------- */
+.page{
+  width:210mm;
+  height:297mm;
+  position:relative;
+  background:var(--paper);
+  overflow:hidden;
+  page-break-after:always;
+  break-after:page;
+}
+.page:last-child{page-break-after:auto;}
+
+.margin-rail{
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:16mm;
+}
+.content{
+  position:absolute;
+  left:22mm; right:14mm; top:16mm; bottom:20mm;
+}
+
+/* running index rail (mono, rotated) — spec-sheet manifest feel */
+.rail-index{
+  position:absolute;
+  left:6mm; top:16mm; bottom:20mm;
+  writing-mode:vertical-rl;
+  transform:rotate(180deg);
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:.18em;
+  color:var(--ink-300);
+  display:flex;
+  align-items:flex-end;
+  text-transform:uppercase;
+}
+
+/* ---------------- FLUTE DIVIDER (signature recurring device) ---------------- */
+.flute{
+  width:100%;
+  height:6mm;
+  display:block;
+}
+.flute path{stroke:var(--blue-200);stroke-width:1.4;fill:none;}
+.flute.footer path{stroke:var(--hairline);}
+
+/* ---------------- FOOTER (packing-slip style) ---------------- */
+.pfooter{
+  position:absolute;
+  left:22mm; right:14mm; bottom:9mm;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;
+  font-size:8.5px;
+  color:var(--ink-300);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.pfooter .mark{display:flex;align-items:center;gap:5px;}
+.pfooter .mark svg{width:11px;height:11px;}
+
+/* ---------------- misc utility ---------------- */
+.hairline{height:1px;background:var(--hairline);width:100%;}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue-700);
+  background:var(--blue-50);
+  border:1px solid var(--blue-100);
+  padding:4px 9px;border-radius:3px;
+}
+
+/* ============================================================
+   PAGE 1 — COVER
+   ============================================================ */
+#cover{background:var(--paper);}
+#cover .topband{
+  position:absolute; top:0; left:0; right:0; height:5mm;
+  background:linear-gradient(90deg,var(--blue-900) 0%, var(--blue-600) 45%, var(--amber-400) 100%);
+}
+#cover .corner-shape{
+  position:absolute; top:5mm; right:0; width:70mm; height:70mm;
+  background:var(--blue-50);
+  clip-path:polygon(100% 0, 100% 100%, 0 0);
+}
+#cover .content{top:26mm;}
+#cover .cover-eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:14mm;}
+#cover .cover-eyebrow .dot{width:6px;height:6px;background:var(--amber-400);border-radius:50%;}
+#cover .logo-wrap{width:150mm;margin-bottom:4mm;}
+#cover .logo-wrap svg{width:100%;display:block;}
+#cover .tagline{
+  font-family:'Archivo',sans-serif;font-weight:600;font-size:15px;
+  color:var(--ink-500); letter-spacing:.02em; margin-bottom:14mm;
+  border-left:3px solid var(--amber-400); padding-left:8px;
+}
+#cover .hero-wrap{position:absolute; left:22mm; right:14mm; top:96mm; height:130mm;}
+#cover .hero-copy{position:absolute;left:0;top:0;width:80mm;z-index:2;}
+#cover .hero-copy h1{font-size:26px;line-height:1.22;font-weight:800;margin-bottom:7mm;}
+#cover .hero-copy p{font-size:11px;line-height:1.6;color:var(--ink-500);max-width:76mm;}
+#cover .hero-box{position:absolute;right:-6mm;top:2mm;width:108mm;height:108mm;}
+#cover .cover-base{
+  position:absolute; left:22mm; right:14mm; bottom:16mm;
+  display:flex; justify-content:space-between; align-items:flex-end;
+}
+#cover .cover-base .website{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--blue-700);font-weight:600;
+}
+#cover .cover-base .label{
+  font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--ink-300);letter-spacing:.1em;text-transform:uppercase;text-align:right;
+}
+
+/* ============================================================
+   SHARED INNER-PAGE HEADER
+   ============================================================ */
+.phead{margin-bottom:10mm;}
+.phead .eyebrow{margin-bottom:4mm;}
+.phead h1{font-size:23px;font-weight:800;line-height:1.2;max-width:150mm;}
+.phead .rule{margin-top:6mm;}
+
+/* ============================================================
+   PAGE 2 — ABOUT
+   ============================================================ */
+#about .lede{font-size:12px;line-height:1.75;color:var(--ink-700);max-width:150mm;margin-bottom:9mm;}
+#about .lede strong{color:var(--blue-900);font-weight:600;}
+
+#about .split{display:grid;grid-template-columns:1fr 62mm;gap:10mm;margin-bottom:10mm;}
+#about .split .box-illus{width:100%;}
+#about .split h3{font-size:14px;margin-bottom:3mm;}
+#about .split p{font-size:10.5px;line-height:1.65;color:var(--ink-500);}
+
+#about .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:7mm 9mm;}
+#about .why-card{padding:6mm 6mm 6mm 0;border-left:2px solid var(--blue-100);padding-left:6mm;}
+#about .why-card .num{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber-600);font-weight:700;margin-bottom:2mm;display:block;}
+#about .why-card h4{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;color:var(--blue-900);margin-bottom:2mm;}
+#about .why-card p{font-size:10px;line-height:1.6;color:var(--ink-500);}
+
+/* ============================================================
+   PAGE 3 — PRODUCTS
+   ============================================================ */
+#products .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:8mm;}
+#products .p-card{
+  border:1px solid var(--hairline); border-radius:4px; padding:9mm;
+  position:relative; overflow:hidden;
+}
+#products .p-card .icon-badge{
+  width:15mm;height:15mm;border-radius:50%;background:var(--blue-50);
+  display:flex;align-items:center;justify-content:center;margin-bottom:6mm;
+}
+#products .p-card .icon-badge svg{width:8mm;height:8mm;}
+#products .p-card h3{font-size:14.5px;margin-bottom:3mm;}
+#products .p-card p{font-size:10.5px;line-height:1.65;color:var(--ink-500);}
+#products .p-card .corner-tick{position:absolute;top:0;right:0;width:9mm;height:9mm;background:var(--amber-100);clip-path:polygon(100% 0,100% 100%,0 0);}
+
+#products .strip{
+  margin-top:10mm; padding:8mm 9mm; background:var(--blue-900); border-radius:4px;
+  display:flex; align-items:center; justify-content:space-between; gap:8mm;
+}
+#products .strip p{color:var(--blue-100);font-size:10.5px;line-height:1.6;max-width:110mm;}
+#products .strip .tag-light{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--blue-900);background:var(--amber-400);padding:5px 10px;border-radius:3px;white-space:nowrap;
+}
+
+/* ============================================================
+   PAGE 4 — INDUSTRIES
+   ============================================================ */
+#industries .lede{font-size:11.5px;line-height:1.7;color:var(--ink-500);max-width:150mm;margin-bottom:10mm;}
+#industries .i-grid{display:grid;grid-template-columns:1fr 1fr;gap:7mm;margin-bottom:10mm;}
+#industries .i-card{
+  border:1px solid var(--hairline);border-radius:4px;padding:8mm;
+  display:flex;gap:5mm;align-items:flex-start;
+}
+#industries .i-card .icn{width:11mm;height:11mm;flex:none;background:var(--amber-100);border-radius:3px;display:flex;align-items:center;justify-content:center;}
+#industries .i-card .icn svg{width:6mm;height:6mm;}
+#industries .i-card h4{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;color:var(--blue-900);margin-bottom:2mm;}
+#industries .i-card p{font-size:9.8px;line-height:1.6;color:var(--ink-500);}
+
+#industries .note{
+  border-top:1px solid var(--hairline); padding-top:7mm; display:flex; gap:6mm; align-items:flex-start;
+}
+#industries .note svg{width:9mm;height:9mm;flex:none;}
+#industries .note p{font-size:10.5px;line-height:1.7;color:var(--ink-700);max-width:150mm;}
+
+/* ============================================================
+   PAGE 5 — PROCESS
+   ============================================================ */
+#process .steps{position:relative;margin-top:4mm;}
+#process .steps .spine{position:absolute;left:9mm;top:4mm;bottom:4mm;width:1px;background:var(--blue-100);}
+#process .step{position:relative;display:grid;grid-template-columns:18mm 1fr;gap:6mm;padding-bottom:8mm;}
+#process .step:last-child{padding-bottom:0;}
+#process .step .node{
+  width:18mm;height:18mm;border-radius:50%;background:var(--paper);
+  border:1.4px solid var(--blue-600); display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--blue-700);
+  position:relative; z-index:2;
+}
+#process .step.done .node{background:var(--blue-900);border-color:var(--blue-900);color:#fff;}
+#process .step .body{padding-top:2mm;display:flex;align-items:flex-start;justify-content:space-between;gap:6mm;}
+#process .step .body .txt h4{font-family:'Archivo',sans-serif;font-size:13.5px;font-weight:700;color:var(--blue-900);margin-bottom:2mm;}
+#process .step .body .txt p{font-size:10px;line-height:1.6;color:var(--ink-500);max-width:110mm;}
+#process .step .body .icn{width:10mm;height:10mm;flex:none;opacity:.85;}
+
+/* ============================================================
+   PAGE 6 — CONTACT / BACK COVER
+   ============================================================ */
+#contact{background:var(--blue-900);color:#fff;}
+#contact .content{top:20mm;bottom:20mm;}
+#contact .cta h1{color:#fff;font-size:30px;line-height:1.18;font-weight:800;max-width:130mm;margin-bottom:6mm;}
+#contact .cta p{color:var(--blue-100);font-size:11.5px;line-height:1.7;max-width:120mm;margin-bottom:14mm;}
+
+#contact .card{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.16);
+  border-radius:5px; padding:9mm 10mm; display:grid; grid-template-columns:1fr 1fr; gap:8mm 10mm;
+  margin-bottom:10mm;
+}
+#contact .card .field .k{font-family:'JetBrains Mono',monospace;font-size:8.6px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-200);margin-bottom:2mm;}
+#contact .card .field .v{font-size:11.5px;font-weight:600;color:#fff;line-height:1.5;}
+#contact .card .field .v.small{font-size:10px;font-weight:400;color:var(--blue-100);}
+
+#contact .address-block{display:flex;gap:5mm;align-items:flex-start;}
+#contact .address-block svg{width:8mm;height:8mm;flex:none;margin-top:1mm;}
+#contact .address-block p{font-size:10.5px;line-height:1.7;color:var(--blue-100);max-width:110mm;}
+
+#contact .logo-foot{position:absolute;left:22mm;bottom:16mm;width:64mm;}
+#contact .logo-foot svg{width:100%;display:block;}
+#contact .logo-foot .lw text{fill:#fff !important;}
+#contact .logo-foot .lw polygon:nth-of-type(1){fill:#AFD3F5 !important;}
+
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PAGE 1 — COVER
+     ============================================================ -->
+<section class="page" id="cover">
+  <div class="topband"></div>
+  <div class="corner-shape"></div>
+
+  <div class="content">
+    <div class="cover-eyebrow">
+      <span class="dot"></span>
+      <span class="eyebrow">Company Profile — 2026 Edition</span>
+    </div>
+
+    <div class="logo-wrap">
+      <!--LOGO_SVG-->
+    </div>
+    <div class="tagline">Complete Packaging Solutions</div>
+  </div>
+
+  <div class="hero-wrap">
+    <div class="hero-copy">
+      <h1>Corrugated&nbsp;boxes, cartons &amp; custom packaging — sourced right.</h1>
+      <p>We supply corrugated boxes, mono cartons, printed packaging boxes and customized packaging solutions through a trusted manufacturing partner network across India — built for FMCG, Pharmaceutical and Food &amp; Beverage brands who need packaging that just works.</p>
+    </div>
+    <div class="hero-box">
+      <!--HERO_EXPLODED_BOX-->
+    </div>
+  </div>
+
+  <div class="cover-base">
+    <div class="website">tatvapackagings.com&nbsp;&nbsp;·&nbsp;&nbsp;secureportal.github.io/TATVAPACKAGING</div>
+    <div class="label">Prepared for Clients &amp; Sales Partners</div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 2 — ABOUT
+     ============================================================ -->
+<section class="page" id="about">
+  <div class="rail-index">01 — About Tatva Packagings</div>
+  <div class="content">
+    <div class="phead">
+      <div class="eyebrow">01 / About Us</div>
+      <h1>Your single point of contact for packaging, sourced right.</h1>
+      <div class="hairline rule"></div>
+    </div>
+
+    <p class="lede"><strong>Tatva Packagings</strong> is a packaging solutions company that supplies corrugated boxes, mono cartons, printed packaging boxes, and customized packaging solutions through trusted manufacturing partners across India. Rather than running one factory, we run a coordinated network — matching every order to the right partner for the job, so clients get one point of contact and a consistent process from enquiry to delivery.</p>
+
+    <div class="split">
+      <div>
+        <h3>What we do</h3>
+        <p>We take a client's packaging requirement, work out the right specification, and place it with a vetted manufacturing partner — managing quotation, production, quality inspection and dispatch on the client's behalf. It means brands get factory-level pricing and capacity, without having to manage factory relationships themselves.</p>
+      </div>
+      <div class="box-illus">
+        <!--ABOUT_BOX_ILLUS-->
+      </div>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="num">01</span>
+        <h4>Single Point of Contact</h4>
+        <p>One team manages requirement analysis, quotation, production and delivery — no juggling multiple factory contacts.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">02</span>
+        <h4>Manufacturing Partner Network</h4>
+        <p>Orders are placed with trusted, vetted manufacturing partners across India, matched to the right job.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">03</span>
+        <h4>Built for B2B Volumes</h4>
+        <p>A structured, repeatable process designed around recurring commercial and bulk packaging orders.</p>
+      </div>
+      <div class="why-card">
+        <span class="num">04</span>
+        <h4>Quality-Checked Dispatch</h4>
+        <p>Every order is quality inspected before dispatch, so what's confirmed is what ships.</p>
+      </div>
+    </div>
+  </div>
+  <svg class="flute footer" viewBox="0 0 800 24" preserveAspectRatio="none" style="position:absolute;left:0;bottom:16mm;width:100%;height:5mm;">
+    <path d="M0 12 Q 12.5 0 25 12 T 50 12 T 75 12 T 100 12 T 125 12 T 150 12 T 175 12 T 200 12 T 225 12 T 250 12 T 275 12 T 300 12 T 325 12 T 350 12 T 375 12 T 400 12 T 425 12 T 450 12 T 475 12 T 500 12 T 525 12 T 550 12 T 575 12 T 600 12 T 625 12 T 650 12 T 675 12 T 700 12 T 725 12 T 750 12 T 775 12 T 800 12"/>
+  </svg>
+  <!--FOOTER_2-->
+</section>
+
+<!-- ============================================================
+     PAGE 3 — PRODUCTS
+     ============================================================ -->
+<section class="page" id="products">
+  <div class="rail-index">02 — Products &amp; Solutions</div>
+  <div class="content">
+    <div class="phead">
+      <div class="eyebrow">02 / What We Supply</div>
+      <h1>Four ways we package your product.</h1>
+      <div class="hairline rule"></div>
+    </div>
+
+    <div class="p-grid">
+      <div class="p-card">
+        <div class="corner-tick"></div>
+        <div class="icon-badge"><!--ICN_CORRUGATED--></div>
+        <h3>Corrugated Boxes</h3>
+        <p>Shipping-grade corrugated boxes engineered for stacking strength and transit protection — sized and fluted to your product and route.</p>
+      </div>
+      <div class="p-card">
+        <div class="corner-tick"></div>
+        <div class="icon-badge"><!--ICN_CARTON--></div>
+        <h3>Mono Cartons</h3>
+        <p>Rigid, retail-ready mono cartons for direct product packaging — built for shelf presence as much as protection.</p>
+      </div>
+      <div class="p-card">
+        <div class="corner-tick"></div>
+        <div class="icon-badge"><!--ICN_PRINTED--></div>
+        <h3>Printed Packaging Boxes</h3>
+        <p>Branded, print-finished boxes and cartons that carry your identity from the production line to the customer's doorstep.</p>
+      </div>
+      <div class="p-card">
+        <div class="corner-tick"></div>
+        <div class="icon-badge"><!--ICN_CUSTOM--></div>
+        <h3>Customized Packaging Solutions</h3>
+        <p>Non-standard sizes, structures and finishes engineered around a specific product, category or dispatch requirement.</p>
+      </div>
+    </div>
+
+    <div class="strip">
+      <p>Every order is matched to a manufacturing partner suited to the specification — so unusual sizes and short runs get the same structured process as standard, repeat orders.</p>
+      <div class="tag-light">Sourced Through Vetted Partners</div>
+    </div>
+  </div>
+  <!--FOOTER_3-->
+</section>
+
+<!-- ============================================================
+     PAGE 4 — INDUSTRIES
+     ============================================================ -->
+<section class="page" id="industries">
+  <div class="rail-index">03 — Industries We Serve</div>
+  <div class="content">
+    <div class="phead">
+      <div class="eyebrow">03 / Industries We Serve</div>
+      <h1>Packaging built around your category.</h1>
+      <div class="hairline rule"></div>
+    </div>
+    <p class="lede">Different categories place different demands on packaging — strength for transit, presentation for shelf, protection for sensitive goods. We work across the following industries, and beyond.</p>
+
+    <div class="i-grid">
+      <div class="i-card">
+        <div class="icn"><!--ICN_FMCG--></div>
+        <div>
+          <h4>FMCG</h4>
+          <p>High-volume secondary and tertiary packaging for fast-moving consumer goods, built for repeat commercial ordering.</p>
+        </div>
+      </div>
+      <div class="i-card">
+        <div class="icn"><!--ICN_PHARMA--></div>
+        <div>
+          <h4>Pharmaceuticals</h4>
+          <p>Carton and corrugated packaging for pharmaceutical products, specified to the precision the category demands.</p>
+        </div>
+      </div>
+      <div class="i-card">
+        <div class="icn"><!--ICN_FOOD--></div>
+        <div>
+          <h4>Food &amp; Beverage</h4>
+          <p>Retail cartons and shipping boxes for food and beverage brands, balancing protection with shelf-ready presentation.</p>
+        </div>
+      </div>
+      <div class="i-card">
+        <div class="icn"><!--ICN_MORE--></div>
+        <div>
+          <h4>And Other Categories</h4>
+          <p>From e-commerce to general manufacturing — if it needs to be boxed, carried or shipped, we can source it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <!--ICN_NOTE-->
+      <p>Every category has its own packaging requirement — box strength, print finish, or carton structure. Share your specification and we'll match it to the right manufacturing partner and process.</p>
+    </div>
+  </div>
+  <!--FOOTER_4-->
+</section>
+
+<!-- ============================================================
+     PAGE 5 — PROCESS
+     ============================================================ -->
+<section class="page" id="process">
+  <div class="rail-index">04 — How We Work</div>
+  <div class="content">
+    <div class="phead">
+      <div class="eyebrow">04 / How We Work</div>
+      <h1>Eight steps, one point of contact.</h1>
+      <div class="hairline rule"></div>
+    </div>
+
+    <div class="steps">
+      <div class="spine"></div>
+
+      <div class="step done">
+        <div class="node">01</div>
+        <div class="body"><div class="txt"><h4>Customer Requirement</h4><p>We start by capturing what you need — product, quantity, dimensions and dispatch timeline.</p></div><div class="icn"><!--ICN_S1--></div></div>
+      </div>
+      <div class="step done">
+        <div class="node">02</div>
+        <div class="body"><div class="txt"><h4>Requirement Analysis</h4><p>The requirement is reviewed against material, structure and manufacturing partner capability.</p></div><div class="icn"><!--ICN_S2--></div></div>
+      </div>
+      <div class="step done">
+        <div class="node">03</div>
+        <div class="body"><div class="txt"><h4>Quotation</h4><p>A clear quotation is prepared, covering specification, pricing and lead time.</p></div><div class="icn"><!--ICN_S3--></div></div>
+      </div>
+      <div class="step done">
+        <div class="node">04</div>
+        <div class="body"><div class="txt"><h4>Order Confirmation</h4><p>Once approved, the order is confirmed and scheduled with the matched manufacturing partner.</p></div><div class="icn"><!--ICN_S4--></div></div>
+      </div>
+      <div class="step">
+        <div class="node">05</div>
+        <div class="body"><div class="txt"><h4>Production</h4><p>The order goes into production at the partner facility, to the confirmed specification.</p></div><div class="icn"><!--ICN_S5--></div></div>
+      </div>
+      <div class="step">
+        <div class="node">06</div>
+        <div class="body"><div class="txt"><h4>Quality Inspection</h4><p>Finished stock is inspected against the specification before it's cleared for dispatch.</p></div><div class="icn"><!--ICN_S6--></div></div>
+      </div>
+      <div class="step">
+        <div class="node">07</div>
+        <div class="body"><div class="txt"><h4>Dispatch</h4><p>Approved stock is packed and dispatched, with the client kept informed throughout.</p></div><div class="icn"><!--ICN_S7--></div></div>
+      </div>
+      <div class="step">
+        <div class="node">08</div>
+        <div class="body"><div class="txt"><h4>Delivery</h4><p>Your packaging arrives on schedule, ready to go straight into your operation.</p></div><div class="icn"><!--ICN_S8--></div></div>
+      </div>
+    </div>
+  </div>
+  <!--FOOTER_5-->
+</section>
+
+<!-- ============================================================
+     PAGE 6 — CONTACT / BACK COVER
+     ============================================================ -->
+<section class="page" id="contact">
+  <div class="content">
+    <div class="eyebrow on-dark" style="margin-bottom:8mm;">05 / Get In Touch</div>
+    <div class="cta">
+      <h1>Let's package your next order.</h1>
+      <p>Share your requirement and we'll come back with a specification and quotation — sourced through the right manufacturing partner for the job.</p>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <div class="k">Contact Person</div>
+        <div class="v">Essakisakthi</div>
+        <div class="v small">Head Sales Manager, Tatva Packagings</div>
+      </div>
+      <div class="field">
+        <div class="k">Email</div>
+        <div class="v">tatvapackagings@gmail.com</div>
+      </div>
+      <div class="field">
+        <div class="k">Website</div>
+        <div class="v">tatvapackagings.com</div>
+        <div class="v small">secureportal.github.io/TATVAPACKAGING</div>
+      </div>
+      <div class="field">
+        <div class="k">Enquiries</div>
+        <div class="v small">Corrugated Boxes · Mono Cartons · Printed Packaging · Custom Solutions</div>
+      </div>
+    </div>
+
+    <div class="address-block">
+      <!--ICN_PIN-->
+      <p><strong style="color:#fff;">Office Address</strong><br>Tatva Packaging, Radha Bhuvan, near Banana Leaf,<br>Matunga East, Mumbai, Maharashtra 400019</p>
+    </div>
+  </div>
+
+  <div class="logo-foot">
+    <!--LOGO_SVG_LIGHT-->
+  </div>
+</section>
+
+</body>
+</html>
